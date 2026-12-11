@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "../../cart";
-import { describeChoices, dishPrice, type DishChoices } from "../choices";
+import { describeChoices, dishPrice, labHref, type DishChoices } from "../choices";
 import type { Product } from "../data";
 import { defaultIngredients, defaultSauces, ingredients, proteins, sauces } from "../options";
 import styles from "./product.module.css";
@@ -99,6 +100,16 @@ export default function ProductForm({ product, drinks }: { product: Product; dri
               })}
             </div>
           </fieldset>
+
+          {product.id === "durum-rulle" && (
+            <Link className={styles.labLink} href={labHref(dish, quantity)}>
+              <span>
+                <strong>Byg din durum i 3D</strong>
+                <span>Se fyldet tage form i Durum Lab</span>
+              </span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          )}
 
           <button type="button" className={styles.extra} aria-pressed={extraProtein} onClick={() => setExtraProtein(!extraProtein)}>
             <span>Ekstra protein</span>
