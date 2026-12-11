@@ -61,8 +61,9 @@ export default function MenuProducts({ catalog }: { catalog: Product[] }) {
       <ul className={styles.products}>
         {visibleProducts.map((product) => (
           <li className={styles.card} key={product.id}>
-            {/* Hele kortet er ét link til produktsiden, fx /menu/durum-rulle */}
-            <Link className={styles.cardLink} href={`/menu/${product.id}`}>
+            {/* Hele kortet er ét link til produktsiden, fx /menu/kebabmix.
+                OPTIMERING: durummen går direkte til Durum Lab, hvor man vælger fyldet i 3D. */}
+            <Link className={styles.cardLink} href={product.id === "durum-rulle" ? "/durum-lab" : `/menu/${product.id}`}>
               <div className={styles.productInfo}>
                 <h2>{product.name}</h2>
                 {/* Beskrivelsen vises kun, hvis retten har en (den kan være null i databasen). */}

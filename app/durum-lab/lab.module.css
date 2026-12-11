@@ -162,6 +162,44 @@
   background: #44271b;
 }
 
+/* Protein-vælgeren under "Shawarma": fire små knapper i samme stil som "Ekstra kød" */
+.proteins {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.protein {
+  min-height: 34px;
+  padding: 5px 4px;
+  color: var(--muted);
+  font-size: 12px;
+  border: 1px solid #62412a;
+  background: #29150e;
+  cursor: pointer;
+}
+
+.protein:hover, .protein[aria-checked="true"] {
+  color: var(--accent);
+  border-color: #ac7852;
+  background: #44271b;
+}
+
+/* Pommes og sodavand: kontakten og sodavandene under den */
+.combo {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.drinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.drinks .protein { flex: 1 1 auto; padding-inline: 10px; }
+
 .ingredients {
   min-inline-size: 0;
   margin: 0;
