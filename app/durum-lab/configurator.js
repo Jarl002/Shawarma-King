@@ -132,7 +132,12 @@ export default function Configurator({ product, drinks }) {
   // Starter på proteinet fra adressen (hvis man kom fra produktsiden), ellers Kylling.
   const [protein, setProtein] = useState(start.protein ?? "Kylling");
   // Sodavanden fra adressen godtages kun, hvis den findes i menuen fra Supabase.
-  const comboDrink = drinks.includes(start.comboDrink) ? start.comboDrink : null;
+  const startDrink = drinks.includes(start.comboDrink) ? start.comboDrink : null;
+  // "Med pommes og sodavand": til/fra og hvilken sodavand. Starter som på produktsiden, ellers fra.
+  const [withCombo, setWithCombo] = useState(startDrink !== null);
+  const [drinkName, setDrinkName] = useState(startDrink ?? drinks[0] ?? null);
+  // comboDrink er navnet på sodavanden, når kontakten er slået til – ellers null (samme format som produktsiden).
+  const comboDrink = withCombo ? drinkName : null;
   // Jalapeños og Dressing har ingen 3D-model. Valgte man dem på produktsiden, følger de med uændret.
   const keptFromMenu = [...start.ingredients, ...start.sauces].filter((name) => !shownInLab.has(name));
   // Det endelige valg i samme format som produktsiden (DishChoices i menu/choices.ts).
@@ -273,6 +278,26 @@ export default function Configurator({ product, drinks }) {
                   </Fragment>
                 );
               })}
+              {/* Pommes og sodavand: kontakt (role="switch") + valg af sodavand, når den er slået til.
+                  Står inde i fieldset'et, så den også låses, mens durummen er rullet. +80 kr. via dishPrice. */}
+              {drinks.length > 0 && (
+                <div className={styles.combo}>
+                  <button type="button" role="switch" aria-checked={withCombo} className={styles.extraMeat}
+                    onClick={() => setWithCombo(!withCombo)}>
+                    <Icon name={withCombo ? "check" : "plus"} size={15} /> Med pommes og sodavand · +80 kr.
+                  </button>
+                  {withCombo && (
+                    <div className={styles.drinks} role="radiogroup" aria-label="Vælg sodavand">
+                      {drinks.map((name) => (
+                        <button key={name} type="button" role="radio" aria-checked={drinkName === name}
+                          className={styles.protein} onClick={() => setDrinkName(name)}>
+                          {name}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </fieldset>
             <div className={styles.selectionFooter}>
               <span aria-live="polite">{selected.length} af {ingredients.length} valgt</span>

@@ -185,6 +185,21 @@
   background: #44271b;
 }
 
+/* Pommes og sodavand: kontakten og sodavandene under den */
+.combo {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.drinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.drinks .protein { flex: 1 1 auto; padding-inline: 10px; }
+
 .ingredients {
   min-inline-size: 0;
   margin: 0;
