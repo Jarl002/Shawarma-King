@@ -5,7 +5,7 @@
   margin-inline: auto;
 }
 
-/* Topbar (study notice + header) – stays visible while scrolling */
+/* Topbar (studie-markering + header) – bliver stående, mens man scroller (position: sticky) */
 
 .topbar {
   position: sticky;
@@ -140,7 +140,7 @@
   line-height: 17px;
 }
 
-/* Order now – pinned to the bottom of the screen while scrolling */
+/* Order now – fast i bunden af skærmen, mens man scroller (position: fixed) */
 
 .orderBar {
   position: fixed;
@@ -160,7 +160,7 @@
   pointer-events: auto;
 }
 
-/* Shared section title */
+/* Fælles overskrift for sektionerne */
 
 .sectionTitle {
   margin: 0 0 24px;
@@ -170,7 +170,7 @@
   text-align: center;
 }
 
-/* Gallery */
+/* Galleri */
 
 .gallery {
   padding: 40px 0 28px;
@@ -192,7 +192,7 @@
   text-align: center;
 }
 
-/* Reviews */
+/* Anmeldelser */
 
 .reviews {
   padding: 38px 0 32px;

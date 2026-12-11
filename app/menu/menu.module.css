@@ -91,7 +91,7 @@
   white-space: nowrap;
 }
 
-/* Pill widths from Figma */
+/* Pillernes bredder fra Figma */
 .filters button:nth-child(1) { min-width: 126px; }
 .filters button:nth-child(2) { min-width: 71px; }
 .filters button:nth-child(3) { min-width: 94px; }
@@ -215,7 +215,7 @@
   text-decoration: none;
 }
 
-/* Menu page (01 Menu in Figma). Own classes so cart and checkout, which share this file, are not affected. */
+/* Menusiden (01 Menu i Figma). Egne klasser, så kurv og kasse, der deler denne fil, ikke påvirkes. */
 
 .menuNotice {
   margin: 0;
@@ -260,7 +260,7 @@
   font-weight: 700;
 }
 
-/* Loading, empty and error states for the menu from Supabase */
+/* Loading-, tom- og fejltilstande for menuen fra Supabase */
 
 .skeleton {
   animation: pulse 1.2s ease-in-out infinite alternate;

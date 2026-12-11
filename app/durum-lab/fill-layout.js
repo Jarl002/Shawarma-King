@@ -1,3 +1,8 @@
+/*
+ * DURUM LAB – HVOR FYLDET LIGGER (Mikkels kode)
+ * Hvad: 100 faste pladser i tre lag på brødet, og funktioner der fordeler ingredienserne på dem,
+ * så kødet ligger samlet og grøntsagerne spredes jævnt.
+ */
 import { randomSeed } from "./food.js";
 import { CAPACITY, solidIngredients } from "./recipe.js";
 

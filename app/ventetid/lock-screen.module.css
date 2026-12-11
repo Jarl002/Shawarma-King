@@ -14,7 +14,7 @@
 
 .background {
   object-fit: cover;
-  opacity: 0.45; /* the same as Figma's black layer at 55 % */
+  opacity: 0.45; /* svarer til Figmas sorte lag på 55 % */
 }
 
 .dismiss {
@@ -45,7 +45,7 @@
   font-size: 0.9375rem;
 }
 
-/* Notification card */
+/* Notifikationskortet */
 
 .notification {
   position: relative;

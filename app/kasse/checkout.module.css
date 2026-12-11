@@ -63,7 +63,7 @@
   color: #c2ad95;
 }
 
-/* Groups */
+/* Grupper */
 
 .group {
   min-inline-size: 0;
@@ -80,7 +80,7 @@
   font-weight: 700;
 }
 
-/* Pickup times */
+/* Afhentningstider */
 
 .times {
   display: flex;
@@ -123,7 +123,7 @@
   outline-offset: 3px;
 }
 
-/* Name and phone */
+/* Navn og telefon */
 
 .fields {
   display: grid;
@@ -173,7 +173,7 @@
   font-size: 0.6875rem;
 }
 
-/* Order summary */
+/* Prisoversigt */
 
 .summary {
   display: grid;
@@ -217,7 +217,7 @@
   font-weight: 700;
 }
 
-/* Bestik and besked from the cart */
+/* Bestik og besked fra kurven */
 
 .extras {
   display: grid;
@@ -240,7 +240,7 @@
   text-decoration: none;
 }
 
-/* Bestil – stays at the bottom */
+/* Bestil – bliver i bunden (sticky) */
 
 .actions {
   position: sticky;
@@ -272,7 +272,7 @@
   outline-offset: 3px;
 }
 
-/* Empty cart */
+/* Tom kurv */
 
 .emptyCard {
   display: grid;

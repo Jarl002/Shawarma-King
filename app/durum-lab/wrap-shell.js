@@ -1,3 +1,7 @@
+/*
+ * DURUM LAB – BRØDETS FORM (Mikkels kode)
+ * Hvad: brødet som et net af punkter, der kan bøjes fra fladt til rullet (deformWrapShell).
+ */
 import * as THREE from "three";
 import { frontRim, rearRim, rollSection } from "./tortilla-roll";
 

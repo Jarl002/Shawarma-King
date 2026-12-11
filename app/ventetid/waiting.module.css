@@ -13,7 +13,7 @@
   white-space: nowrap;
 }
 
-/* Status card */
+/* Statuskort */
 
 .card {
   display: grid;
@@ -61,7 +61,7 @@
   text-align: center;
 }
 
-/* Steps */
+/* Trin */
 
 .stepsTitle {
   margin: 38px 0 0;
@@ -112,7 +112,7 @@
   font-size: 0.6875rem;
 }
 
-/* No order */
+/* Ingen bestilling */
 
 .emptyCard {
   display: grid;

@@ -1,3 +1,9 @@
+/*
+  GLOBAL STYLING – gælder hele appen
+  CSS-variabler (custom properties) for farver, så de kan genbruges. Resten af stylingen ligger i
+  CSS Modules (fx menu.module.css), hvor klassenavnene kun gælder for den ene komponent.
+  :focus-visible giver en tydelig ramme, når man navigerer med tastaturet.
+*/
 :root {
   --background: #1c0605;
   --foreground: #f5e7d2;

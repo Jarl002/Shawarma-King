@@ -1,6 +1,8 @@
 /*
-  On a phone the app fills the screen as normal.
-  On a wider screen it is shown inside a phone-sized frame that scrolls on its own.
+  TELEFONRAMMEN
+  På en telefon fylder appen skærmen helt normalt.
+  På en bredere skærm (over 700px) vises den i en telefonformet ramme, der scroller for sig selv.
+  --app-height er skærmens højde – andre filer bruger den til at fylde præcis én skærm.
 */
 
 @media (min-width: 700px) {
@@ -15,7 +17,7 @@
   }
 
   .device {
-    /* 48px page padding + 20px frame border must fit inside the window */
+    /* 48px luft rundt om + 20px kant skal kunne være i vinduet */
     --app-height: min(844px, calc(100dvh - 68px));
 
     position: relative;
@@ -29,7 +31,7 @@
     box-shadow:
       0 0 0 2px #2b2b2b,
       0 40px 90px rgb(0 0 0 / 60%);
-    /* Makes position: fixed elements stay inside the phone instead of the browser window */
+    /* Får elementer med position: fixed til at blive inde i telefonen i stedet for browservinduet */
     transform: translateZ(0);
   }
 

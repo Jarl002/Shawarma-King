@@ -1,6 +1,6 @@
 import LoadingScreen from "../../loading-screen";
 
-// Product pages sit inside the menu folder; they get the plain version without "Indlæser menuen".
+// Produktsiderne ligger inde i menu-mappen og ville ellers arve "Indlæser menuen". Her får de den enkle version.
 export default function ProductLoading() {
   return <LoadingScreen />;
 }

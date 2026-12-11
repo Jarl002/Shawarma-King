@@ -65,7 +65,7 @@
   color: #f3e6d0;
 }
 
-/* Empty cart */
+/* Tom kurv */
 
 .emptyCard {
   display: grid;
@@ -84,7 +84,7 @@
   font-size: 0.75rem;
 }
 
-/* Cart lines */
+/* Varelinjer */
 
 .lines {
   display: grid;
@@ -160,7 +160,7 @@
   width: 120px;
 }
 
-/* Bestik and Besked til køkkenet */
+/* Bestik og Besked til køkkenet */
 
 .option {
   display: flex;
@@ -360,7 +360,7 @@
   font-weight: 700;
 }
 
-/* I alt and Til kassen – stay at the bottom */
+/* I alt og Til kassen – bliver i bunden (sticky) */
 
 .checkout {
   position: sticky;

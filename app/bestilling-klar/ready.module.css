@@ -25,7 +25,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 52px 20px 32px; /* Figma: brand at 122px on an 844px screen */
+  padding: 52px 20px 32px; /* Figma: logoet står 122px nede på en 844px skærm */
   text-align: center;
 }
 
@@ -103,7 +103,7 @@
   outline-offset: 3px;
 }
 
-/* No order */
+/* Ingen bestilling */
 
 .emptyCard {
   display: grid;
