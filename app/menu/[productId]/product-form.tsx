@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "../../cart";
+import { describeChoices, dishPrice, labHref, type DishChoices } from "../choices";
 import type { Product } from "../data";
 import { defaultIngredients, defaultSauces, ingredients, proteins, sauces } from "../options";
 import styles from "./product.module.css";
@@ -19,20 +21,22 @@ export default function ProductForm({ product, drinks }: { product: Product; dri
   const [withCombo, setWithCombo] = useState(false);
   const [drinkId, setDrinkId] = useState(drinks[0]?.id);
   const selectedDrink = drinks.find((drink) => drink.id === drinkId);
-  const unitPrice = product.price + (extraProtein ? 39 : 0) + (withCombo ? 80 : 0);
+  const dish: DishChoices = {
+    protein,
+    ingredients: selectedIngredients,
+    sauces: selectedSauces,
+    extraProtein,
+    comboDrink: withCombo && selectedDrink ? selectedDrink.name : null,
+  };
+  const unitPrice = dishPrice(product.price, dish);
 
   function addToCart() {
     const choices = product.customizable
-      ? [
-        protein,
-        ...ingredients.filter((item) => selectedIngredients.includes(item)),
-        ...ingredients.filter((item) => defaultIngredients.includes(item) && !selectedIngredients.includes(item)).map((item) => `uden ${item.toLowerCase()}`),
-        ...sauces.filter((item) => selectedSauces.includes(item)),
-        ...(selectedSauces.length === 0 ? ["Uden dressing og sauce"] : []),
-      ]
-      : [];
-    if (extraProtein) choices.push("Ekstra protein");
-    if (withCombo && selectedDrink) choices.push(`Pommes og ${selectedDrink.name}`);
+      ? describeChoices(dish)
+      : [
+        ...(extraProtein ? ["Ekstra protein"] : []),
+        ...(dish.comboDrink ? [`Pommes og ${dish.comboDrink}`] : []),
+      ];
 
     addItem({ productId: product.id, name: product.name, choices, unitPrice, quantity });
     router.push("/menu");
@@ -96,6 +100,16 @@ export default function ProductForm({ product, drinks }: { product: Product; dri
               })}
             </div>
           </fieldset>
+
+          {product.id === "durum-rulle" && (
+            <Link className={styles.labLink} href={labHref(dish, quantity)}>
+              <span>
+                <strong>Byg din durum i 3D</strong>
+                <span>Se fyldet tage form i Durum Lab</span>
+              </span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          )}
 
           <button type="button" className={styles.extra} aria-pressed={extraProtein} onClick={() => setExtraProtein(!extraProtein)}>
             <span>Ekstra protein</span>

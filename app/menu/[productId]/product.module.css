@@ -379,3 +379,42 @@
   font-size: 1rem;
   font-weight: 700;
 }
+
+/* Durum Lab (optimised): link to the 3D configurator, only on Durum rulle */
+.labLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+  margin-top: 23px;
+  padding: 10px 16px;
+  border: 1.5px solid #f6cf45;
+  border-radius: 16px;
+  color: #f3e6d0;
+  text-decoration: none;
+}
+
+.labLink > span:first-child {
+  display: grid;
+  gap: 3px;
+}
+
+.labLink strong {
+  font-size: 0.875rem;
+}
+
+.labLink > span:first-child > span {
+  color: #c2ad95;
+  font-size: 0.75rem;
+}
+
+.labLink > span:last-child {
+  color: #f6cf45;
+  font-size: 1.25rem;
+}
+
+.labLink:focus-visible {
+  outline: 2px solid #f6cf45;
+  outline-offset: 3px;
+}
