@@ -1,9 +1,20 @@
+/*
+ * LANDINGSSIDEN – forsiden, /
+ * Hvad: hero, galleri, anmeldelser, FAQ, footer og den faste "Order now"-knap.
+ * Vigtigt at vide:
+ * - En server-komponent uden data fra databasen: tekster og billeder står direkte i filen (arrays
+ *   herunder), og .map() laver HTML'en. Så er der kun ét sted at rette indholdet.
+ * - Siden er på engelsk som den rigtige restaurants hjemmeside (lang="en"); danske dele har lang="da",
+ *   så skærmlæsere udtaler dem rigtigt.
+ * - "Order now" fører til /menu i stedet for Wolt – det er hele pointen: brandet fortsætter ind i bestillingen.
+ */
 import Image from "next/image";
 import Link from "next/link";
 import { Carousel } from "./carousel";
 import { StudyNotice } from "./study-notice";
 import styles from "./page.module.css";
 
+// Galleriet. alt-teksterne beskriver billedet for skærmlæsere (de er på dansk, se lang="da" nedenfor).
 const gallery = [
   { src: "/gallery/pita-pa-tallerken.png", alt: "Pitabrød med shawarma og tomat på en tallerken omgivet af hummus og falafel" },
   { src: "/gallery/kebabtallerken.png", alt: "Kebabtallerken med kød, rødkål, tomat, løg og en skål pommes frites" },
@@ -12,6 +23,7 @@ const gallery = [
   { src: "/gallery/pommes-frites.png", alt: "En skål pommes frites på et træbord" },
 ];
 
+// Anmeldelser fra restaurantens offentlige anmeldelser.
 const reviews = [
   {
     name: "Anton T.",
@@ -27,6 +39,7 @@ const reviews = [
   },
 ];
 
+// FAQ. Svarene om levering siger "kommer snart", så de passer med kassen ("Levering · snart").
 const faq = [
   {
     question: "Which dishes do you serve?",
@@ -46,6 +59,7 @@ const faq = [
   },
 ];
 
+// Åbningstider. Vises som en dl/dt/dd-liste i footeren (dag: tider).
 const openingHours = [
   { days: "Mon", hours: "10:00 – 02:00" },
   { days: "Tue", hours: "10:00 – 03:00" },
@@ -54,9 +68,11 @@ const openingHours = [
   { days: "Sun", hours: "10:00 – 24:00" },
 ];
 
+// Home: forsiden. Opbygning oppefra og ned: topbar → hero → galleri → anmeldelser → FAQ → footer → fast knap.
 export default function Home() {
   return (
     <div className={styles.landing} lang="en">
+      {/* Topbar: studienote, logo, "Order now" og ☰-menuen. */}
       <div className={styles.topbar}>
         <StudyNotice />
         <header className={styles.header}>
@@ -64,10 +80,12 @@ export default function Home() {
           <Link className={styles.orderButton} href="/menu">
             Order now
           </Link>
+          {/* ☰-menuen er et <details>-element: åbner/lukker uden JavaScript og virker med tastatur */}
           <details className={styles.navigation}>
             <summary aria-label="Navigation">
               <span aria-hidden="true" />
             </summary>
+            {/* href="#galleri" hopper ned til elementet med id="galleri" på samme side. */}
             <nav aria-label="Landingsside" lang="da">
               <a href="#galleri">Galleri</a>
               <a href="#anmeldelser">Anmeldelser</a>
@@ -80,6 +98,7 @@ export default function Home() {
       </div>
 
       <main>
+        {/* Hero: titel, tagline, stort billede og en kort beskrivelse. */}
         <section className={styles.heroSection}>
           <div className={styles.intro}>
             <h1>Shawarma King<br />Aarhus</h1>
@@ -87,6 +106,7 @@ export default function Home() {
               The taste of the Middle East in the middle of Aarhus
             </p>
           </div>
+          {/* preload: hero-billedet er det største på forsiden (LCP), så det hentes først */}
           <Image
             className={styles.heroImage}
             src="/landing-shawarma-pita.png"
@@ -105,6 +125,8 @@ export default function Home() {
 
         <section className={styles.gallery} id="galleri" aria-labelledby="galleri-titel">
           <h2 id="galleri-titel" className={styles.sectionTitle}>Gallery</h2>
+          {/* Carousel er vores egen komponent (carousel.tsx) – swipe + prikker.
+              Billederne sendes ind som children: gallery.map laver ét <Image> pr. billede i listen øverst. */}
           <Carousel
             label="Billeder af maden"
             itemLabel="Billede"
@@ -127,6 +149,7 @@ export default function Home() {
 
         <section className={styles.reviews} id="anmeldelser" aria-labelledby="anmeldelser-titel">
           <h2 id="anmeldelser-titel" className={styles.sectionTitle}>Reviews</h2>
+          {/* Samme karrusel, nu med anmeldelser. figure + blockquote + figcaption = citat med afsender. */}
           <Carousel label="Anmeldelser" itemLabel="Anmeldelse" className={styles.reviewCarousel}>
             {reviews.map((review) => (
               <figure key={review.name} className={styles.reviewCard}>
@@ -140,6 +163,7 @@ export default function Home() {
         <section className={styles.faq} id="faq" aria-labelledby="faq-titel">
           <h2 id="faq-titel" className={styles.sectionTitle}>FAQ</h2>
           <div className={styles.faqList}>
+            {/* Hvert spørgsmål er et <details>/<summary>: fold ud/ind uden JavaScript */}
             {faq.map((item) => (
               <details key={item.question} className={styles.faqItem}>
                 <summary>
@@ -148,6 +172,7 @@ export default function Home() {
                 </summary>
                 <p>
                   {item.answer}
+                  {/* Kun under det første spørgsmål: et link til menuen efter svaret. */}
                   {item.question === "Which dishes do you serve?" && (
                     <> <Link href="/menu">Go to the menu</Link></>
                   )}
@@ -158,6 +183,7 @@ export default function Home() {
         </section>
       </main>
 
+      {/* Footer: kontakt (address + tel:-link, der ringer op på en telefon), åbningstider og studienote. */}
       <footer className={styles.footer} id="kontakt">
         <p className={styles.footerBrand}>Shawarma King</p>
         <p className={styles.footerText}>
@@ -197,6 +223,7 @@ export default function Home() {
         </p>
       </footer>
 
+      {/* Fast "Order now" i bunden af skærmen, mens man scroller (position: fixed i CSS) */}
       <div className={styles.orderBar}>
         <Link className={styles.orderButton} href="/menu">
           Order now

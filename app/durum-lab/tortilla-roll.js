@@ -1,3 +1,7 @@
+/*
+ * DURUM LAB – RULLE-MATEMATIK (Mikkels kode)
+ * Hvad: formler for, hvordan brødet buer, når det rulles, og hvordan fyldet pakkes ind i rullen.
+ */
 export const rollRadius = .49;
 
 export const rearRim = -1.53;

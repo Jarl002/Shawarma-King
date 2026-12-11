@@ -1,3 +1,7 @@
+/*
+ * DURUM LAB – SERVERINGS-LYSET (Mikkels kode)
+ * Hvad: lyskeglen, der "serverer" durummen i det øjeblik, den lægges i kurven. Lavet med en shader.
+ */
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";

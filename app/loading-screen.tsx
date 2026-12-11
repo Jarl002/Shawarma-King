@@ -1,8 +1,13 @@
 import Image from "next/image";
 import styles from "./loading.module.css";
 
-// 10 Loading (Figma). With a label (e.g. "Indlæser menuen") it shows text next to the dots;
-// without one it shows only the dots, and screen readers hear "Indlæser…".
+/*
+ * 10 LOADING – skærmen der vises, mens en side hentes
+ * Med en label (fx "Indlæser menuen") vises teksten ved prikkerne; uden label vises kun prikkerne,
+ * og skærmlæsere hører "Indlæser…" (visuallyHidden = skjult for øjet, men ikke for skærmlæseren).
+ * Designvalg: den vises KUN, når en side faktisk tager tid. Vi tvinger den aldrig frem for brandets skyld.
+ * role="status": skærmlæsere får besked om, at noget er i gang. Prikkerne står stille ved "reduceret bevægelse".
+ */
 export default function LoadingScreen({ label }: { label?: string }) {
   return (
     <div className={styles.screen}>

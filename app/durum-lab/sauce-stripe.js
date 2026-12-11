@@ -1,3 +1,7 @@
+/*
+ * DURUM LAB – SAUCESTRIBER (Mikkels kode)
+ * Hvad: chili, hvidløg og dressing som striber, der lægger sig oven på fyldet.
+ */
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";

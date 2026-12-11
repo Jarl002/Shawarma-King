@@ -1,3 +1,13 @@
+/*
+ * DURUM LAB – KONFIGURATOREN (brugerfladen)
+ * Hvad: panelet med ingredienser, knapperne "Rul og se din durum" / "Læg i kurven" og 3D-scenen.
+ * Tre trin (orderStep): "edit" = vælg fyld → "review" = durummen rulles → "confirmed" = lagt i kurven.
+ * Koblingen til resten af appen (det vi byggede oven på Kebab Lab):
+ * 1. Start: valgene fra produktsiden læses fra adressen (parseLabParams i menu/choices.ts).
+ * 2. Oversættelse: Durum Labs ingrediens-id'er (lettuce, onion …) ↔ appens navne (Iceberg, Løg …).
+ * 3. "Læg i kurven": addItem() i den fælles kurv med pris og tekst fra de samme funktioner som produktsiden.
+ * Valgene i selve 3D-visningen holdes i en Zustand-store (recipe.js), som 3D-scenen også læser.
+ */
 "use client";
 
 import Link from "next/link";
@@ -10,7 +20,9 @@ import styles from "./lab.module.css";
 import { useCart } from "../cart";
 import { describeChoices, dishPrice, parseLabParams } from "../menu/choices";
 
-// Durum Lab ingredient ids ↔ the names used on the product page and in the cart.
+// Oversættelse: Durum Labs ingrediens-id ↔ [type, navn i appen]. Fx lettuce → Iceberg.
+// Mikkels 3D-kode bruger engelske id'er; resten af appen bruger navnene fra menu/options.ts.
+// "ingredient"/"sauce" fortæller, om navnet hører til grønt-listen eller sauce-listen.
 const labToMenu = {
   lettuce: ["ingredient", "Iceberg"],
   tomato: ["ingredient", "Tomat"],
@@ -20,8 +32,11 @@ const labToMenu = {
   chili: ["sauce", "Chili"],
   garlic: ["sauce", "Hvidløg"],
 };
+// shownInLab: de app-navne, der HAR en 3D-model (Iceberg, Tomat, Løg …).
+// Object.values tager værdierne ([type, navn]); [, name] springer typen over og tager navnet. Set = hurtigt opslag.
 const shownInLab = new Set(Object.values(labToMenu).map(([, name]) => name));
 
+// Små ikoner tegnet som SVG-stier (ingen billedfiler).
 const paths = {
   lab: "M12 2 21 7v10l-9 5-9-5V7z M12 7l4 2.5v5L12 17l-4-2.5v-5z M12 2v5m9 10-5-2.5M3 17l5-2.5",
   meat: "M7 5c4-3 10-2 12 1s2 6-1 9-6 7-11 5-5-6-3-9c1-1 1-4 3-6z M8 10c2 2 4 2 7-1m-8 6c2 2 5 1 7-1",
@@ -39,6 +54,8 @@ const paths = {
   arrow: "M5 12h14m-6-6 6 6-6 6",
 };
 
+// Icon: tegner et af ikonerne ovenfor. <Icon name="leaf" /> slår stien op i paths.
+// stroke="currentColor" = ikonet får samme farve som teksten omkring det.
 function Icon({ name, size = 20 }) {
   return (
     <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none"
@@ -48,6 +65,8 @@ function Icon({ name, size = 20 }) {
   );
 }
 
+// Læser brugerens indstilling for "reduceret bevægelse", så 3D-animationerne kan slås fra.
+// useSyncExternalStore holder værdien opdateret, hvis indstillingen ændres.
 const motionQuery = "(prefers-reduced-motion: reduce)";
 function subscribeMotion(callback) {
   const media = window.matchMedia(motionQuery);
@@ -56,29 +75,47 @@ function subscribeMotion(callback) {
 }
 
 export default function Configurator({ product, drinks }) {
+  // Valgene fra produktsiden, læst fra adressen (?protein=…&fyld=…).
   const searchParams = useSearchParams();
+  // start: valgene fra adressen, oversat af parseLabParams (choices.ts).
+  // useMemo: regnes kun ud igen, hvis adressen ændrer sig – ikke ved hver tegning.
   const start = useMemo(() => parseLabParams(new URLSearchParams(searchParams.toString())), [searchParams]);
+  // Den fælles kurv – samme som produktsiden bruger.
   const { addItem } = useCart();
+  // Læser fra Zustand-storen (recipe.js). Hver linje henter ét felt: valgte ingredienser,
+  // ekstra kød, og funktionerne til at slå til/fra og rydde.
   const selected = useRecipe((state) => state.selected);
   const extraMeat = useRecipe((state) => state.extraMeat);
   const toggleExtraMeat = useRecipe((state) => state.toggleExtraMeat);
   const toggle = useRecipe((state) => state.toggle);
   const clear = useRecipe((state) => state.clear);
+  // stage: pegepind til 3D-området, så vi kan scrolle op til det.
   const stage = useRef(null);
+  // orderStep: hvilket af de tre trin vi er på: "edit" → "review" → "confirmed".
   const [orderStep, setOrderStep] = useState("edit");
+  // reviewReady: true når rulle-animationen er færdig (så "Læg i kurven" kan trykkes).
   const [reviewReady, setReviewReady] = useState(false);
+  // Afledt af orderStep: rolled = durummen er rullet (review eller confirmed). confirmed = lagt i kurven.
   const rolled = orderStep !== "edit";
   const confirmed = orderStep === "confirmed";
+  // Kamera: orbit = drejer selv rundt. view = set skråt ("perspective") eller ovenfra ("top").
   const [orbit, setOrbit] = useState(false);
   const [view, setView] = useState({ mode: "perspective" });
   const isTopView = view.mode === "top";
+  // reduced: true hvis brugeren har slået "reduceret bevægelse" til. Sidste argument (() => false) bruges på serveren.
   const reduced = useSyncExternalStore(subscribeMotion, () => window.matchMedia(motionQuery).matches, () => false);
+  // De valgte FASTE ingredienser (ikke saucer), fx ["meat", "lettuce"]. Bruges til fordelingen i 3D.
+  // useShallow: komponenten tegnes kun igen, hvis listens indhold faktisk ændrer sig.
   const selectedSolids = useRecipe(useShallow(({ selected }) =>
     solidIngredients.filter(({ id }) => selected.includes(id)).map(({ id }) => id)
   ));
+  // portions: hvor meget plads hver ingrediens får i durummen (allocate i recipe.js).
   const portions = useMemo(() => allocate(selectedSolids, extraMeat), [selectedSolids, extraMeat]);
 
-  // Start from the choices made on the product page (or the standard durum when opened directly).
+  // Ved start: sæt 3D-valgene ud fra produktsiden (eller standard-durummen, hvis siden åbnes direkte).
+  // Trin: fromMenu = app-navnene (fx ["Iceberg", "Tomat"]) → labIds = 3D-id'erne (["lettuce", "tomato"])
+  // ved at finde dem i labToMenu → useRecipe.setState skriver dem direkte i storen.
+  // Protein bliver til "meat" i 3D (der er kun én kødmodel). [start] = kør igen, hvis adressen ændrer sig.
   useEffect(() => {
     const fromMenu = start.hasParams
       ? [...start.ingredients, ...start.sauces]
@@ -90,10 +127,15 @@ export default function Configurator({ product, drinks }) {
     });
   }, [start]);
 
+  // Proteinet fra produktsiden (3D viser bare "kød"). Kylling, hvis intet blev valgt.
   const protein = start.protein ?? "Kylling";
+  // Sodavanden fra adressen godtages kun, hvis den findes i menuen fra Supabase.
   const comboDrink = drinks.includes(start.comboDrink) ? start.comboDrink : null;
-  // Jalapeños and Dressing have no 3D model; they are kept as chosen on the product page.
+  // Jalapeños og Dressing har ingen 3D-model. Valgte man dem på produktsiden, følger de med uændret.
   const keptFromMenu = [...start.ingredients, ...start.sauces].filter((name) => !shownInLab.has(name));
+  // Det endelige valg i samme format som produktsiden (DishChoices i menu/choices.ts).
+  // Oversættelsen den modsatte vej: 3D-id'erne i selected → app-navne via labToMenu,
+  // delt op i grønt ("ingredient") og saucer ("sauce"), plus Jalapeños/Dressing fra produktsiden.
   const dish = {
     protein: selected.includes("meat") ? protein : null,
     ingredients: [
@@ -107,24 +149,28 @@ export default function Configurator({ product, drinks }) {
     extraProtein: selected.includes("meat") && extraMeat,
     comboDrink,
   };
+  // Prisen: grundprisen fra Supabase (product.price) + tilvalg, regnet med samme funktion som produktsiden.
   const unitPrice = dishPrice(product.price, dish);
   const lineTotal = unitPrice * start.quantity;
 
+  // "Læg i kurven": samme kurv, pris og tekst som fra produktsiden – derefter vises "i kurven"-panelet.
   function addToCart() {
     addItem({ productId: product.id, name: product.name, choices: describeChoices(dish), unitPrice, quantity: start.quantity });
     showOrderStep("confirmed");
   }
 
+  // changeView: skift kameravinkel og stop auto-rotation.
   function changeView(mode) {
     setOrbit(false);
     setView({ mode });
   }
 
+  // showOrderStep: skift trin. Ved "review" nulstilles reviewReady, så knappen venter på rulle-animationen.
   function showOrderStep(step) {
     setOrderStep(step);
     if (step === "review") setReviewReady(false);
     changeView("perspective");
-    // The whole app is phone-sized, so the 3D stage is always above the panel.
+    // Hele appen er i telefonformat, så 3D-scenen står altid over panelet – scroll op til den.
     stage.current?.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" });
   }
 
@@ -139,6 +185,8 @@ export default function Configurator({ product, drinks }) {
       </header>
 
       <div className={styles.workspace}>
+        {/* 3D-OMRÅDET: Scene (scene.js) tegner durummen. Den får valgene, fordelingen og kameraet som props.
+            onRollComplete={setReviewReady}: scenen siger til, når rulle-animationen er færdig. */}
         <section ref={stage} className={confirmed ? `${styles.stage} ${styles.servedStage}` : styles.stage} aria-labelledby="title">
           <div className={styles.grid} aria-hidden="true" />
           <div className={styles.canvas}>
@@ -168,6 +216,7 @@ export default function Configurator({ product, drinks }) {
           </div>
         </section>
 
+        {/* PANELET: confirmed ? ("i kurven"-panelet) : (ingrediens-panelet) */}
         {confirmed ? (
           <aside className={`${styles.panel} ${styles.handoff}`} aria-labelledby="order-status" role="status">
             <div className={styles.handoffMark}><Icon name="check" size={27} /></div>
@@ -188,6 +237,9 @@ export default function Configurator({ product, drinks }) {
             <div className={styles.panelHeader}>
               <h2 id="ingredients-title">Ingredienser</h2>
             </div>
+            {/* Én knap pr. ingrediens. disabled={rolled}: man kan ikke ændre fyld, mens durummen er rullet.
+                toggle(id) slår ingrediensen til/fra i storen. Under kødet står knappen "Ekstra kød".
+                Fragment: samler to knapper uden ekstra HTML-element. */}
             <fieldset className={styles.ingredients} disabled={rolled} aria-label="Vælg fyld">
               {ingredients.map(({ id, name, detail, color, icon }) => {
                 const active = selected.includes(id);
@@ -216,6 +268,9 @@ export default function Configurator({ product, drinks }) {
                 <button type="button" onClick={clear} disabled={!selected.length}>Ryd fyld</button>
               )}
             </div>
+            {/* Hovedknappen skifter efter trin:
+                "review" → "Læg i kurven" (slået fra, indtil animationen er færdig).
+                "edit"   → "Rul og se din durum" (slået fra, hvis intet fast fyld er valgt). */}
             {orderStep === "review" && (
               <button type="button" className={styles.order} disabled={!reviewReady}
                 onClick={addToCart}>

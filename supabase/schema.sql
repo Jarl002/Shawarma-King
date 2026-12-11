@@ -1,27 +1,29 @@
--- Shawarma King – menu data
--- Run this once in Supabase: SQL Editor → New query → paste → Run.
--- It can be run again safely: it recreates the table and its data.
+-- Shawarma King – DATABASEN (Supabase / Postgres)
+-- Opretter tabellerne products og restaurant_status, sikkerhedsreglerne og menuens data.
+-- Køres én gang i Supabase: SQL Editor → New query → indsæt → Run.
+-- Kan køres igen uden problemer: tabellen og dens data oprettes forfra.
 
 drop table if exists public.products;
 
 create table public.products (
-  id           text primary key,                       -- slug used in the URL, e.g. /menu/durum-rulle
+  id           text primary key,                       -- "slug" brugt i adressen, fx /menu/durum-rulle
   name         text    not null,
   description  text,
-  price        integer not null check (price >= 0),    -- whole Danish kroner
+  price        integer not null check (price >= 0),    -- hele danske kroner
   category     text    not null,
-  image        text,                                   -- path in /public, e.g. /menu/durum-rulle.webp
-  banner       text,                                   -- optional wide photo for the product page
-  featured     boolean not null default false,         -- shown under "Mest bestilt"
-  popular      boolean not null default false,         -- shows the "Populær" badge
-  customizable boolean not null default false,         -- has protein, vegetable and sauce choices
+  image        text,                                   -- sti i /public, fx /menu/durum-rulle.webp
+  banner       text,                                   -- valgfrit bredt foto til produktsiden
+  featured     boolean not null default false,         -- vises under "Mest bestilt"
+  popular      boolean not null default false,         -- viser mærket "Populær"
+  customizable boolean not null default false,         -- har valg af protein, grønt og sauce
   sort_order   integer not null
 );
 
 comment on table public.products is 'Menu items shown in the ordering flow. Read-only for the app.';
 
--- Security: the table is locked with Row Level Security.
--- Visitors (anon) may only read the menu. Nobody can insert, update or delete through the API.
+-- SIKKERHED: tabellen er låst med Row Level Security (RLS).
+-- Besøgende (anon) må kun LÆSE menuen. Ingen kan oprette, ændre eller slette via API'et –
+-- der findes simpelthen ingen policy, der tillader det.
 alter table public.products enable row level security;
 
 grant select on public.products to anon, authenticated;
@@ -52,12 +54,12 @@ insert into public.products (id, name, description, price, category, image, feat
   ('ayran',          'Ayran',                 null,                                                             25, 'Drikkevarer',    '/menu/ayran.webp',                  false, false, false, 17),
   ('servietter',     'Servietter',            null,                                                              0, 'Engangsservice', '/menu/servietter.webp',                  false, false, false, 18);
 
--- Wide banner photo on the product page (02 Vælg din mad). Others fall back to image.
+-- Bredt banner-foto på produktsiden (02 Vælg din mad). Andre retter bruger image.
 update public.products set banner = '/menu/durum-rulle-banner.webp' where id = 'durum-rulle';
 
--- Restaurant status (09 Travlt / Pause). One row; set paused = true to stop new orders.
+-- Restaurantens status (09 Travlt / Pause). Én række; sæt paused = true for at stoppe nye bestillinger.
 create table if not exists public.restaurant_status (
-  id     integer primary key default 1 check (id = 1),  -- only one row
+  id     integer primary key default 1 check (id = 1),  -- kun én række
   paused boolean not null default false
 );
 

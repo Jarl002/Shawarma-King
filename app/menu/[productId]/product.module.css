@@ -74,7 +74,7 @@
   font-weight: 700;
 }
 
-/* Protein and drink choices */
+/* Valg af protein og sodavand */
 
 .group {
   position: relative;
@@ -131,7 +131,7 @@
   font-size: 0.8125rem;
 }
 
-/* "Lam" is a short pill in Figma */
+/* "Lam" er en kort pille i Figma */
 .pills > .pill:nth-child(2) span {
   min-width: 0;
 }
@@ -181,7 +181,7 @@
   outline-offset: 3px;
 }
 
-/* Ekstra protein and combo cards */
+/* Kort til ekstra protein og pommes/sodavand */
 
 .extra,
 .combo {
@@ -318,7 +318,7 @@
   }
 }
 
-/* Quantity and Tilføj – stay at the bottom of the screen */
+/* Antal og Tilføj – bliver i bunden af skærmen (sticky) */
 
 .actions {
   position: sticky;
@@ -380,7 +380,7 @@
   font-weight: 700;
 }
 
-/* Durum Lab (optimised): link to the 3D configurator, only on Durum rulle */
+/* Durum Lab (optimering): linket til 3D-konfiguratoren, kun på Durum rulle */
 .labLink {
   display: flex;
   align-items: center;

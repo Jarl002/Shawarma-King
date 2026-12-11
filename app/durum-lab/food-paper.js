@@ -1,3 +1,7 @@
+/*
+ * DURUM LAB – PAPIRET OM DURUMMEN (Mikkels kode)
+ * Hvad: madpapiret, der foldes om durummen, når den er lagt i kurven.
+ */
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";

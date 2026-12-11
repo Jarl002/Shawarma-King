@@ -1,3 +1,8 @@
+/*
+ * DURUM LAB – MADEN SOM 3D-FORMER (Mikkels kode)
+ * Hvad: bygger 3D-modellerne af brød, salatblade, kødstrimler, tomat, løg og rødkål i kode
+ * (ingen 3D-filer). randomSeed giver "tilfældige" variationer, der er ens hver gang.
+ */
 import * as THREE from "three";
 
 export const sauces = {

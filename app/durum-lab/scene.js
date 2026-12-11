@@ -1,3 +1,15 @@
+/*
+ * DURUM LAB – 3D-SCENEN (Mikkels kode)
+ * Hvad: alt det, der tegnes i 3D med three.js via React Three Fiber (<Canvas>).
+ * Dele:
+ * - Durum: brødet, der rulles sammen (gsap-animation) og fyldet ovenpå.
+ * - Fill / Ingredient: placerer hvert stykke fyld i durummen ud fra fill-layout.js.
+ * - Projection + ServingBeam: det gyldne lys, når durummen er lagt i kurven.
+ * - Camera: frit kamera (OrbitControls), "Ovenfra" og auto-rotation.
+ * - SceneBoundary: fejlgrænse – understøtter browseren ikke WebGL, vises en tekst i stedet.
+ * useFrame kører hvert billede (ca. 60 gange i sekundet); gsap styrer de tidsbestemte animationer.
+ * Ved "reduceret bevægelse" springes animationerne over (reduced-prop).
+ */
 "use client";
 
 import { Component, useEffect, useMemo, useRef } from "react";

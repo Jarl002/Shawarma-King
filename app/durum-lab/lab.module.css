@@ -1,4 +1,8 @@
-/* Durum Lab (optimised). Adapted from Kebab Lab: the app is always phone-sized, so the mobile layout always applies. */
+/*
+ * DURUM LAB – STYLING
+ * Tilpasset fra Kebab Lab: appen er altid i telefonformat, så mobil-layoutet ("@media all") gælder altid,
+ * og knappen i bunden er "sticky" i stedet for "fixed", så den bliver inde i telefonrammen.
+ */
 .lab {
   --line: #542626;
   --accent: #f5dab0;

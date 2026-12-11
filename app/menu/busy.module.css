@@ -14,7 +14,7 @@
   object-fit: cover;
 }
 
-/* .busy prefix so the menu page's own heading style (.content h1) can't add extra space */
+/* .busy foran, så menusidens egen overskrift-styling (.content h1) ikke giver ekstra luft */
 .busy .title {
   max-width: none;
   margin: 14px 0 0;
