@@ -19,6 +19,7 @@ import { Scene } from "./scene";
 import styles from "./lab.module.css";
 import { useCart } from "../cart";
 import { describeChoices, dishPrice, parseLabParams } from "../menu/choices";
+import { proteins } from "../menu/options";
 
 // Oversættelse: Durum Labs ingrediens-id ↔ [type, navn i appen]. Fx lettuce → Iceberg.
 // Mikkels 3D-kode bruger engelske id'er; resten af appen bruger navnene fra menu/options.ts.
@@ -127,8 +128,9 @@ export default function Configurator({ product, drinks }) {
     });
   }, [start]);
 
-  // Proteinet fra produktsiden (3D viser bare "kød"). Kylling, hvis intet blev valgt.
-  const protein = start.protein ?? "Kylling";
+  // Proteinet: vælges i panelet under "Shawarma" (3D viser bare "kød").
+  // Starter på proteinet fra adressen (hvis man kom fra produktsiden), ellers Kylling.
+  const [protein, setProtein] = useState(start.protein ?? "Kylling");
   // Sodavanden fra adressen godtages kun, hvis den findes i menuen fra Supabase.
   const comboDrink = drinks.includes(start.comboDrink) ? start.comboDrink : null;
   // Jalapeños og Dressing har ingen 3D-model. Valgte man dem på produktsiden, følger de med uændret.
@@ -181,7 +183,7 @@ export default function Configurator({ product, drinks }) {
           <div className={styles.logo}><Icon name="lab" size={27} /></div>
           <div><strong>DURUM<span>LAB</span></strong><small>SHAWARMA KING</small></div>
         </div>
-        <Link className={styles.back} href="/menu/durum-rulle" aria-label="Tilbage til Durum rulle">←</Link>
+        <Link className={styles.back} href="/menu" aria-label="Tilbage til menuen">←</Link>
       </header>
 
       <div className={styles.workspace}>
@@ -255,6 +257,18 @@ export default function Configurator({ product, drinks }) {
                       <button type="button" aria-pressed={extraMeat} className={styles.extraMeat} onClick={toggleExtraMeat}>
                         <Icon name={extraMeat ? "check" : "plus"} size={15} /> Ekstra kød
                       </button>
+                    )}
+                    {/* Vælg protein: vises kun, når kødet er valgt. Én knap pr. protein fra menu/options.ts.
+                        role="radiogroup"/"radio" + aria-checked: skærmlæsere hører, at kun ét kan vælges. */}
+                    {id === "meat" && selected.includes("meat") && (
+                      <div className={styles.proteins} role="radiogroup" aria-label="Vælg protein">
+                        {proteins.map((item) => (
+                          <button key={item} type="button" role="radio" aria-checked={protein === item}
+                            className={styles.protein} onClick={() => setProtein(item)}>
+                            {item}
+                          </button>
+                        ))}
+                      </div>
                     )}
                   </Fragment>
                 );
